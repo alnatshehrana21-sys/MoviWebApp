@@ -1,0 +1,18 @@
+/* Custom tweaks for the MovieApp theme */
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Visual feedback */
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Background gradient for a professional look */
+body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <a href="{{ url_for('index') }}" class="text-decoration-none mb-3 d-inline-block">← Back to Users</a>
+    <h1 class="mb-4">Movies for {{ user.name }}</h1>
+
+    <div class="row g-4 mb-5">
+        {% for movie in movies %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card p-3 h-100 shadow-sm">
+                <img src="{{ movie.poster_url }}" class="card-img-top rounded mb-3" alt="{{ movie.name }}">
+
+                <form action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" method="post" class="d-flex gap-2 mb-2">
+                    <input type="text" name="name" class="form-control form-control-sm" value="{{ movie.name }}">
+                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                </form>
+
+                <p class="mb-1"><strong>Year:</strong> {{ movie.year }}</p>
+                <p class="mb-3"><strong>Director:</strong> {{ movie.director }}</p>
+
+                <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="post">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card p-4 shadow-sm" style="max-width: 500px;">
+        <h3 class="h5 mb-3">Add New Movie</h3>
+        <form action="{{ url_for('add_movie', user_id=user.id) }}" method="post">
+            <input type="text" name="title" class="form-control mb-2" placeholder="Movie title" required>
+            <div class="d-flex gap-2">
+                <input type="text" name="year" class="form-control" placeholder="Year (optional)">
+                <button type="submit" class="btn btn-primary text-nowrap">Add Movie</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
